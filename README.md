@@ -6,10 +6,10 @@ Images are published to [docker.io/aksw/fuseki-vanilla](https://hub.docker.com/r
 
 Pull with:
 ```bash
-docker pull aksw/fuseki-vanilla:6.2.0-2
+docker pull aksw/fuseki-vanilla:6.3.0-1
 ```
 
-Check out [aksw/fuseki-docker-plus](https://github.com/AKSW/fuseki-docker-plus/) which extends this image with prebundled plugins and a simple CLI-based plugin manager!
+Check out [aksw/fuseki-docker-plus](https://github.com/jenax-plus/fuseki-docker-plus/) which extends this image with prebundled plugins and a simple CLI-based plugin manager!
 
 ## Features
 
@@ -40,7 +40,7 @@ Create a `docker-compose.yaml` file:
 ```yaml
 services:
   fuseki:
-    image: aksw/fuseki-vanilla:6.2.0-2
+    image: aksw/fuseki-vanilla:6.3.0-1
     init: true
     environment:
       - WANT_UID=1000
@@ -88,7 +88,7 @@ By default, Fuseki uses `/fuseki/run/config.ttl`. You can specify a custom confi
 docker run --rm -it \
   -v ./custom-config:/fuseki/run \
   -e FUSEKI_CONFIG=/fuseki/run/custom-config.ttl \
-  aksw/fuseki-vanilla:6.2.0-2
+  aksw/fuseki-vanilla:6.3.0-1
 ```
 
 Or with Docker Compose:
@@ -96,7 +96,7 @@ Or with Docker Compose:
 ```yaml
 services:
   fuseki:
-    image: aksw/fuseki-vanilla:6.2.0-2
+    image: aksw/fuseki-vanilla:6.3.0-1
     environment:
       - FUSEKI_CONFIG=/fuseki/run/custom-config.ttl
     volumes:
@@ -107,7 +107,7 @@ If you want to start fuseki without a `--config` argument, you need to set the e
 The default `entrypoint.sh` wrapper always adds a `--config=/path/to/config` argument.
 
 ```bash
-docker run --rm -it --entrypoint /fuseki/fuseki-server aksw/fuseki-vanilla:6.2.0-2 [ARGS]
+docker run --rm -it --entrypoint /fuseki/fuseki-server aksw/fuseki-vanilla:6.3.0-1 [ARGS]
 ```
 
 ## Persistence
@@ -128,7 +128,7 @@ Versions are defined in `build.vars` (the single source of truth):
 
 `make sync-version` propagates both into the Dockerfile, this README, and `example/docker-compose.yaml`.
 
-Current image version: **6.2.0-2** (Fuseki 6.2.0)
+Current image version: **6.3.0-1** (Fuseki 6.3.0)
 
 ## License
 

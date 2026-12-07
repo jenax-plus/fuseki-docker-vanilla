@@ -3,11 +3,13 @@ FROM eclipse-temurin:21-jdk-noble
 RUN apt-get update && apt-get install -y --no-install-recommends git nano vim \
     && rm -rf /var/lib/apt/lists/*
 
-ARG FUSEKI_VERSION=6.2.0
+ARG FUSEKI_VERSION=6.3.0
 
 ARG FUSEKI_BASENAME=apache-jena-fuseki-${FUSEKI_VERSION}
 ARG FUSEKI_ARCHIVE=${FUSEKI_BASENAME}.tar.gz
-ARG FUSEKI_DOWNLOAD_BASE=https://dlcdn.apache.org/jena/binaries/
+# archive.apache.org keeps every released version; dlcdn.apache.org only ever
+# carries the current ones (old tags 404 and break the build with an HTML "error page").
+ARG FUSEKI_DOWNLOAD_BASE=https://archive.apache.org/dist/jena/binaries/
 ARG FUSEKI_DOWNLOAD_URL=${FUSEKI_DOWNLOAD_BASE}${FUSEKI_ARCHIVE}
 
 ARG DOWNLOAD_DIR=/fuseki/downloads
