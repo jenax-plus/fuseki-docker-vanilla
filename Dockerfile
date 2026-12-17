@@ -3,7 +3,7 @@ FROM eclipse-temurin:21-jdk-noble
 RUN apt-get update && apt-get install -y --no-install-recommends git nano vim \
     && rm -rf /var/lib/apt/lists/*
 
-ARG FUSEKI_VERSION=6.3.0
+ARG FUSEKI_VERSION=6.4.0
 
 ARG FUSEKI_BASENAME=apache-jena-fuseki-${FUSEKI_VERSION}
 ARG FUSEKI_ARCHIVE=${FUSEKI_BASENAME}.tar.gz
